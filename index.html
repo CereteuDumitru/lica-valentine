@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pentru Lica ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Dancing+Script:wght@400;600&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    background: linear-gradient(135deg, #ff6a88, #ff99ac);
+    overflow:hidden;
+    font-family: 'Poppins', sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    color:white;
+}
+
+.container{
+    padding:25px;
+    max-width:90%;
+    background: rgba(255,255,255,0.15);
+    border-radius:20px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+    text-align:center;
+    animation: fadeIn 1.5s ease-in-out;
+}
+
+h1{
+    font-family: 'Great Vibes', cursive;
+    font-size:44px;
+    color:#fff8dc;
+}
+
+#message{
+    margin-top:20px;
+    font-family: 'Dancing Script', cursive;
+    font-size:22px;
+    line-height:1.8;
+    min-height:160px;
+}
+
+#finalMessage{
+    display:none;
+    margin-top:25px;
+    font-family: 'Great Vibes', cursive;
+    font-size:38px;
+    color:#fff8dc;
+    animation: zoomIn 1.5s ease forwards;
+}
+
+button{
+    margin-top:25px;
+    padding:12px 28px;
+    font-size:18px;
+    border:none;
+    border-radius:30px;
+    background: linear-gradient(45deg, #fff8dc, #ffd1dc);
+    color:#d6336c;
+    font-weight:600;
+    cursor:pointer;
+    box-shadow:0 5px 15px rgba(0,0,0,0.3);
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.08);
+}
+
+.pulse-heart{
+    font-size:30px;
+    display:inline-block;
+    animation: pulse 1.2s infinite;
+}
+
+@keyframes pulse{
+    0%{ transform: scale(1); }
+    50%{ transform: scale(1.3); }
+    100%{ transform: scale(1); }
+}
+
+@keyframes zoomIn{
+    from{opacity:0; transform: scale(0.5);}
+    to{opacity:1; transform: scale(1);}
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform: translateY(20px);}
+    to{opacity:1; transform: translateY(0);}
+}
+
+.heart{
+    position: fixed;
+    bottom:-50px;
+    font-size:20px;
+    animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp{
+    0%{
+        transform: translateY(0) scale(1);
+        opacity:1;
+    }
+    100%{
+        transform: translateY(-110vh) scale(1.5);
+        opacity:0;
+    }
+}
+
+.rose{
+    position: fixed;
+    bottom:15px;
+    right:15px;
+    font-size:30px;
+    animation: roseFloat 3s ease-in-out infinite;
+}
+
+@keyframes roseFloat{
+    0%{ transform: translateY(0); }
+    50%{ transform: translateY(-10px); }
+    100%{ transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>❤️ Pentru Lica ❤️</h1>
+    <div id="message"></div>
+    <div id="finalMessage">
+        Vei fi Valentine-ul meu pentru totdeauna? 💌💖
+    </div>
+    <button onclick="startSurprise()">Apasă aici ❤️</button>
+</div>
+
+<div class="rose">🌹</div>
+
+<script>
+const text = `Lica,
+
+De 14 februarie vreau să îți spun ceva din inimă...
+
+Tu ești motivul pentru care zâmbesc fără motiv.
+Tu ești liniștea mea și nebunia mea frumoasă.
+Tu ești cea care îmi face inima să bată mai tare.
+
+Te aleg în fiecare zi.
+Te iubesc mai mult decât pot explica în cuvinte.`;
+
+let i = 0;
+
+function typeWriter(){
+    if(i < text.length){
+        document.getElementById("message").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeWriter, 40);
+    } else {
+        document.getElementById("message").innerHTML += "<br><br><span class='pulse-heart'>💖</span>";
+        setTimeout(()=>{
+            document.getElementById("finalMessage").style.display="block";
+        }, 800);
+    }
+}
+
+function startSurprise(){
+    document.querySelector("button").style.display="none";
+    typeWriter();
+}
+
+function createHeart(){
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },6000);
+}
+
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
